@@ -1,0 +1,29 @@
+@use '@angular/material' as mat;
+
+// Define el mixin que usará tu tema personalizado
+@mixin hero-card-theme($theme) {
+  $primary-color: mat.get-theme-color($theme, primary);
+  $tertiary-color: mat.get-theme-color($theme, tertiary);
+
+  .hero-card {
+    // Fondo con 10% de opacidad (muy sutil)
+    background-color: rgba($primary-color, 0.1);
+    // Borde sólido (100% opacidad)
+    border-left: 4px solid $primary-color;
+
+    .hero-card__title {
+      // Texto sólido
+      color: $primary-color;
+    }
+
+    .hero-card__action {
+      // Botón con 90% de opacidad
+      background-color: rgba($tertiary-color, 0.9);
+
+      &:hover {
+        // Al hacer hover, color sólido (100% opacidad)
+        background-color: $tertiary-color;
+      }
+    }
+  }
+}

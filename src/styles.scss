@@ -1,1 +1,29 @@
+@use '@angular/material' as mat;
+@use './app/hero-section/hero-section.component' as hero;
+
+$fitvida-theme: mat.define-theme(
+  (
+    color: (
+      theme-type: light,
+      primary: mat.$green-palette,
+      tertiary: mat.$orange-palette,
+    ),
+    typography: (
+      brand-family: 'Roboto',
+    ),
+    density: (
+      scale: 0,
+    ),
+  )
+);
+
+html {
+  // 2. Esto aplica el color a los componentes de la librería (Botones, Inputs, etc.)
+  @include mat.all-component-themes($fitvida-theme);
+
+  // 3. ¡ESTO ES LO QUE TE FALTA!
+  // Llama a tu mixin personalizado pasándole la variable del tema
+  @include hero.hero-card-theme($fitvida-theme);
+}
+
 /* You can add global styles to this file, and also import other style files */
