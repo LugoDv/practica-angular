@@ -54,8 +54,6 @@ La página se recargará automáticamente cuando realices cambios en los archivo
 
 ## Imagen en Funcionamiento
 
-_(Aquí va la captura de pantalla - ejecuta `ng serve` y abre http://localhost:4200/ en tu navegador)_
-
 ---
 
 Proyecto desarrollado como parte del curso de DAW en Ilerna Online.
