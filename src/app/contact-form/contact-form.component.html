@@ -1,0 +1,71 @@
+<section id="contact" class="contact-section">
+  <div class="contact-container">
+    <h2 class="contact-section__title">Contacta con Nosotros</h2>
+    <p class="contact-section__subtitle">
+      ¿Listo para comenzar? Reserva tu clase de prueba gratuita
+    </p>
+
+    <form class="contact-form" #contactForm="ngForm" (ngSubmit)="onSubmit()">
+      <mat-form-field appearance="outline" class="form-field">
+        <mat-label>Nombre</mat-label>
+        <input
+          matInput
+          type="text"
+          name="name"
+          [(ngModel)]="formData.name"
+          required
+          #nameInput="ngModel"
+        />
+        @if (nameInput.invalid && nameInput.touched) {
+          <mat-error>El nombre es obligatorio</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="form-field">
+        <mat-label>Email</mat-label>
+        <input
+          matInput
+          type="email"
+          name="email"
+          [(ngModel)]="formData.email"
+          required
+          email
+          #emailInput="ngModel"
+        />
+        @if (emailInput.invalid && emailInput.touched) {
+          @if (emailInput.errors?.['required']) {
+            <mat-error>El email es obligatorio</mat-error>
+          }
+          @if (emailInput.errors?.['email']) {
+            <mat-error>Introduce un email válido</mat-error>
+          }
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="form-field">
+        <mat-label>Mensaje</mat-label>
+        <textarea
+          matInput
+          name="message"
+          [(ngModel)]="formData.message"
+          required
+          rows="5"
+          #messageInput="ngModel"
+        ></textarea>
+        @if (messageInput.invalid && messageInput.touched) {
+          <mat-error>El mensaje es obligatorio</mat-error>
+        }
+      </mat-form-field>
+
+      <button
+        type="submit"
+        mat-raised-button
+        color="primary"
+        class="submit-button"
+        [disabled]="contactForm.invalid"
+      >
+        Enviar Mensaje
+      </button>
+    </form>
+  </div>
+</section>

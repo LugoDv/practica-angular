@@ -1,0 +1,11 @@
+// Estilos específicos para el contenedor principal de la app
+app-root {
+  display: block;
+  min-height: 100vh;
+}
+
+// Asegurar que no hay márgenes extraños
+body {
+  margin: 0;
+  padding: 0;
+}

@@ -1,0 +1,63 @@
+@use '@angular/material' as mat;
+
+// Define el mixin que usará tu tema personalizado para el toolbar
+@mixin toolbar-theme($theme) {
+  $primary-color: mat.get-theme-color($theme, primary);
+  $tertiary-color: mat.get-theme-color($theme, tertiary);
+
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+
+    // Usar el color primary del tema para el fondo
+    background-color: white;
+  }
+
+  .toolbar-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 1rem;
+  }
+
+  .toolbar__brand {
+    font-size: 1.8rem;
+    font-weight: 900;
+    margin: 0;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: $primary-color;
+  }
+
+  .toolbar__nav {
+    display: flex;
+    gap: 0.5rem;
+
+    button {
+      color: $primary-color;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: background-color 0.3s ease;
+
+      &:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+    .toolbar__brand {
+      font-size: 1.3rem;
+    }
+
+    .toolbar__nav button {
+      font-size: 0.9rem;
+      padding: 0 0.5rem;
+    }
+  }
+}

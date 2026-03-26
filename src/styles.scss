@@ -1,5 +1,8 @@
 @use '@angular/material' as mat;
 @use './app/hero-section/hero-section.component' as hero;
+@use './app/toolbar/toolbar.component' as toolbar;
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&display=swap');
 
 $fitvida-theme: mat.define-theme(
   (
@@ -9,7 +12,8 @@ $fitvida-theme: mat.define-theme(
       tertiary: mat.$orange-palette,
     ),
     typography: (
-      brand-family: 'Roboto',
+      brand-family: 'roboto',
+      plain-family: 'roboto',
     ),
     density: (
       scale: 0,
@@ -18,12 +22,49 @@ $fitvida-theme: mat.define-theme(
 );
 
 html {
-  // 2. Esto aplica el color a los componentes de la librería (Botones, Inputs, etc.)
+  // Aplica el color a los componentes de la librería
   @include mat.all-component-themes($fitvida-theme);
 
-  // 3. ¡ESTO ES LO QUE TE FALTA!
-  // Llama a tu mixin personalizado pasándole la variable del tema
+  // Llama a tus mixins personalizados pasándole la variable del tema
   @include hero.hero-card-theme($fitvida-theme);
+  @include toolbar.toolbar-theme($fitvida-theme);
 }
 
-/* You can add global styles to this file, and also import other style files */
+/* Estilos globales para landing page estilo gym */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'roboto', sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background-color: #f5f5f5;
+  overflow-x: hidden;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+section {
+  padding: 4rem 2rem;
+}
+
+@media (max-width: 768px) {
+  section {
+    padding: 3rem 1rem;
+  }
+}
